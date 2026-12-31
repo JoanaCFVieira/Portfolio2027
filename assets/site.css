@@ -1,0 +1,440 @@
+/* ──────────────────────────────────────────────────────────────
+   Joana Vieira — portfolio
+   Swiss / International Typographic Style. Flat HTML, no build,
+   no framework, no CDN. Two local fonts, one stylesheet.
+   Edit any page in the browser with Cmd/Ctrl+E.
+   ────────────────────────────────────────────────────────────── */
+
+@font-face{font-family:"Anton"; src:url("../fonts/Anton-Regular.ttf") format("truetype");
+  font-weight:400; font-style:normal; font-display:swap}
+@font-face{font-family:"Hanken Grotesk"; src:url("../fonts/HankenGrotesk.ttf") format("truetype");
+  font-weight:100 900; font-style:normal; font-display:swap}
+
+:root{
+  --ink:#111; --grey:#555; --rule:#dadada;
+  --accent:#0047ab;          /* cobalt */
+  --paper:#fff; --band:#f2f2f2;
+  --sans:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Anton","Helvetica Neue Condensed Black","Arial Narrow",Impact,sans-serif;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 28px}
+a{color:var(--ink)}
+img{max-width:100%; height:auto; display:block}
+
+/* ── Nav ──────────────────────────────────────────────────────── */
+.nav{border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex; align-items:baseline; gap:24px;
+  padding-top:22px; padding-bottom:18px}
+.nav-name{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-size:20px; line-height:1.05; text-decoration:none; margin-right:auto;
+  max-width:46%}
+.nav nav{display:flex; gap:20px; flex-wrap:wrap}
+.nav nav a{display:inline-flex; align-items:center; gap:6px;
+  font-size:13.5px; white-space:nowrap; text-transform:uppercase; letter-spacing:.09em;
+  text-decoration:none; padding-bottom:2px; border-bottom:2px solid transparent}
+.nav nav a:hover{border-bottom-color:var(--accent)}
+.nav nav a[aria-current="page"]{border-bottom-color:var(--ink)}
+
+/* ── Page head ────────────────────────────────────────────────── */
+.head{padding:56px 0 34px; border-bottom:1px solid var(--rule)}
+.kicker{font-size:13px; text-transform:uppercase; letter-spacing:.11em;
+  color:var(--grey); margin:0 0 14px}
+h1{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-size:clamp(38px,7vw,78px); line-height:.95; margin:0 0 18px; max-width:18ch}
+.head p{font-size:18px; max-width:62ch; margin:0}
+
+/* ── Work index ───────────────────────────────────────────────── */
+.projects{padding:0 0 10px}
+.proj{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr);
+  gap:38px; align-items:start;
+  padding:40px 0; border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.proj:hover h2{color:var(--accent)}
+.proj .shot{overflow:hidden; background:var(--band)}
+.proj .shot img{width:100%; aspect-ratio:4/3; object-fit:cover;
+  transition:transform .4s ease}
+.proj:hover .shot img{transform:scale(1.03)}
+.proj .yr{font-size:13px; text-transform:uppercase; letter-spacing:.11em;
+  color:var(--grey); margin:0 0 8px}
+.proj h2{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-weight:400; font-size:clamp(24px,3vw,34px); line-height:1.02; margin:0 0 12px}
+.proj p{margin:0 0 10px; max-width:58ch}
+.proj .more{font-size:13px; text-transform:uppercase; letter-spacing:.09em;
+  color:var(--accent)}
+
+/* ── Article body (project + about pages) ─────────────────────── */
+.body{padding:44px 0 10px; max-width:720px}
+.body h2{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-weight:400; font-size:28px; line-height:1; margin:46px 0 16px;
+  padding-top:16px; border-top:1px solid var(--rule)}
+.body h2:first-child{margin-top:0}
+.body h3{font-size:14px; text-transform:uppercase; letter-spacing:.1em;
+  margin:30px 0 10px; color:var(--grey)}
+.body p{margin:0 0 15px}
+.body ul{margin:0 0 18px; padding-left:20px}
+.body li{margin-bottom:10px}
+.body li b, .body p b{font-weight:700}
+
+.statement{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-size:clamp(21px,3.1vw,31px); line-height:1.1; margin:0 0 40px;
+  padding-left:22px; border-left:4px solid var(--accent); max-width:30ch}
+
+figure{margin:36px 0}
+figure img{width:100%}
+figcaption{font-size:13px; color:var(--grey); margin-top:9px; max-width:60ch}
+
+.next{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between;
+  margin:60px 0 0; padding-top:20px; border-top:1px solid var(--rule); font-size:14px}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.foot{margin-top:70px; border-top:1px solid var(--rule); background:var(--paper)}
+.band{background:var(--band)}
+.foot .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+  padding-top:26px; padding-bottom:40px; font-size:14px; color:var(--grey)}
+.foot .left{margin-right:auto}
+.foot a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.foot a:hover{border-bottom-color:var(--accent)}
+.foot .ico{display:inline-flex; border:none}
+.foot .ico svg{width:22px; height:22px; fill:var(--ink)}
+.foot .ico:hover svg{fill:var(--accent)}
+
+/* ── Small screens ────────────────────────────────────────────── */
+@media(max-width:720px){
+  .proj{grid-template-columns:1fr; gap:20px}
+  .nav .wrap{flex-wrap:wrap; gap:14px}
+  .nav-name{margin-right:0; width:100%; max-width:none; font-size:18px}
+  .nav nav{gap:18px}
+  .head{padding:34px 0 26px}
+}
+
+/* ── Print: just make it readable ─────────────────────────────── */
+@media print{
+  .nav, .foot, .next, #ed-bar{display:none}
+  body{background:#fff}
+}
+
+/* ── Edit mode (Cmd/Ctrl+E) ───────────────────────────────────── */
+body.ed-on{padding-top:46px}
+#ed-bar{position:fixed; top:0; left:0; right:0; z-index:999; display:flex;
+  align-items:center; gap:16px; height:46px; padding:0 18px;
+  background:var(--ink); color:#fff; font-size:12px; letter-spacing:.03em}
+#ed-bar .ed-t{font-weight:700; color:#ff6b6b}
+#ed-bar .ed-sp{margin-left:auto}
+#ed-bar button{font:inherit; cursor:pointer; background:none; color:#fff;
+  border:1px solid currentColor; padding:5px 11px}
+#ed-bar button.ed-go{border-color:var(--accent); background:var(--accent)}
+#ed-bar span{white-space:nowrap}
+body.ed-on [data-ed]{outline:1px dashed rgba(214,40,40,.45); outline-offset:3px}
+body.ed-on [data-ed]:focus{outline:2px solid var(--accent); background:rgba(214,40,40,.05)}
+@media(max-width:760px){#ed-bar .ed-h{display:none}}
+
+/* ── About page: text left, portrait right ────────────────────── */
+.about-top{padding-top:56px}
+.about-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,38%);
+  gap:52px; align-items:start}
+.about-grid h1{margin-bottom:16px; max-width:none}
+.about-contact{font-size:15px; color:var(--grey); margin:0 0 34px; max-width:58ch}
+.about-contact a{color:var(--ink)}
+.about-contact .sep{color:var(--grey); padding:0 5px}
+.about-text p{margin:0 0 18px; max-width:60ch}
+.about-text p.aside{font-style:italic}
+.about-portrait img{width:100%; object-fit:cover}
+.about-more{padding-top:40px}
+.about-more p{margin:0 0 15px}
+.about-more ul{margin:0; padding-left:20px}
+.about-more li{margin-bottom:9px}
+@media(max-width:860px){
+  .about-grid{grid-template-columns:1fr; gap:26px}
+  .about-grid .about-portrait{order:-1}
+  .about-top{padding-top:30px}
+}
+
+/* ── Work index: tile grid ────────────────────────────────────── */
+.head.plain{border-bottom:none; padding:52px 0 62px}
+.head.plain h1{max-width:30ch; font-size:clamp(30px,4.3vw,50px)}
+.head.plain .kicker{font-family:var(--sans); text-transform:none;
+  letter-spacing:0; font-size:16px; color:var(--ink); margin-bottom:18px}
+
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:46px 34px; padding:54px 0 54px}
+.tile{text-decoration:none; display:block}
+.tile .shot{overflow:hidden; background:var(--band)}
+.tile .shot img{width:100%; aspect-ratio:4/3; object-fit:cover;
+  transition:transform .4s ease}
+.tile:hover .shot img{transform:scale(1.03)}
+.tile h2{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-weight:400; font-size:21px; line-height:1.08; margin:15px 0 0}
+a.tile:hover h2{color:var(--accent)}
+.tile.soon h2{color:var(--grey)}
+.tile.soon .shot img{filter:saturate(.75)}
+@media(max-width:1040px){.grid{gap:38px 24px}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 22px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+
+/* ── Project page: title, statement, two columns ──────────────── */
+.proj-head{padding:70px 0 0; border-top:1px solid var(--rule); margin-top:46px}
+.proj-head .pt{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-size:clamp(26px,3.3vw,36px); line-height:1; margin:0 0 34px}
+.proj-head .statement{font-family:var(--display); text-transform:uppercase;
+  letter-spacing:.01em; font-size:clamp(28px,4.6vw,54px); line-height:1.02;
+  margin:0 0 56px; padding:0; border:none; max-width:20ch}
+
+.cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:60px; align-items:start; padding-bottom:30px}
+.cols .visuals figure{margin:0 0 28px}
+.cols .copy h2{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-weight:400; font-size:clamp(26px,3.2vw,38px); line-height:1;
+  margin:0 0 18px; padding:0; border:none}
+.cols .copy h2 + p{margin-top:0}
+.cols .copy section{margin-bottom:46px}
+.cols .copy p{margin:0 0 14px}
+.cols .copy ul{margin:0; padding-left:20px}
+.cols .copy li{margin-bottom:11px}
+
+.proj-next{display:flex; justify-content:space-between; align-items:flex-start; gap:40px; padding:34px 0 10px}
+.proj-next > *{max-width:45%}
+.proj-next > :last-child{margin-left:auto; text-align:right}
+@media(max-width:460px){.proj-next{gap:16px}}
+.proj-next a{font-family:var(--display); text-transform:uppercase; letter-spacing:.01em;
+  font-size:clamp(22px,3vw,34px); line-height:1; text-decoration:none}
+.proj-next a:hover{color:var(--accent)}
+
+@media(max-width:860px){
+  .cols{grid-template-columns:1fr; gap:30px}
+  .cols .visuals{order:-1}
+  .proj-head{padding-top:36px; margin-top:26px}
+  .proj-head .statement{margin-bottom:34px}
+}
+
+/* ── Home icon in the nav ─────────────────────────────────────── */
+.nav nav a .home{width:13px; height:13px; fill:currentColor; flex:none;
+  position:relative; top:-1px}
+
+/* ══════════════════════════════════════════════════════════════
+   TUFTE PASS
+   Everything below moves the page toward Edward Tufte: a serif
+   reading face, quiet headings, captions in the margin, and far
+   fewer rules. The display type (wordmark, statements, tile
+   titles) stays Anton.
+   To go back to the all-grotesk Swiss look, delete this block.
+   ══════════════════════════════════════════════════════════════ */
+
+:root{
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",
+          "Hoefler Text",Georgia,serif;
+  --measure:64ch;
+}
+
+/* ── Reading face ─────────────────────────────────────────────── */
+body{font-family:var(--serif); font-size:17px; line-height:1.62}
+p, li{max-width:var(--measure)}
+.body p, .body li, .cols .copy p, .cols .copy li,
+.about-text p, .about-more p, .about-more li{font-family:var(--serif)}
+
+/* ── Quiet headings: small caps, not shouting ─────────────────── */
+.cols .copy h2, .body h2{
+  font-family:var(--serif); font-weight:400;
+  font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+  line-height:1.2; margin:0 0 14px; padding:0; border:none;
+}
+.body h2{margin:40px 0 14px}
+.body h3{font-family:var(--serif); font-style:italic; text-transform:none;
+  letter-spacing:0; font-size:17px; color:var(--ink)}
+
+/* ── Rules: Tufte uses almost none ────────────────────────────── */
+.head, .head.plain{border-bottom:none}
+.proj-head{border-top:1px solid var(--rule)}
+.foot{border-top:1px solid var(--rule)}
+.nav{border-bottom:1px solid var(--rule)}
+.proj-next{border:none}
+
+/* ── Captions sit beside the figure, small and set in italic ──── */
+figure{margin:0 0 34px}
+figcaption{
+  font-family:var(--serif); font-style:italic;
+  font-size:14px; line-height:1.45; color:var(--grey);
+  margin-top:8px; max-width:38ch;
+}
+
+/* ── Lists: no bullets shouting, hanging indent instead ───────── */
+.cols .copy ul, .body ul, .about-more ul{list-style:none; padding-left:0}
+.cols .copy li, .body li, .about-more li{
+  position:relative; padding-left:19px; margin-bottom:12px;
+}
+.cols .copy li::before, .body li::before, .about-more li::before{
+  content:"·"; position:absolute; left:4px; color:var(--accent);
+  font-size:20px; line-height:1.15;
+}
+
+/* ── Navigation and labels stay grotesk, small ────────────────── */
+.nav nav a, .kicker, .proj .yr{font-family:var(--sans); font-size:12.5px;
+  letter-spacing:.1em; text-transform:uppercase}
+.head.plain .kicker{font-family:var(--sans); font-size:12.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--grey)}
+.about-contact{font-family:var(--sans); font-size:13.5px; letter-spacing:.01em}
+.foot .wrap{font-family:var(--sans); font-size:13px}
+
+/* ── A touch more air, since serif wants it ───────────────────── */
+.body{padding-top:38px}
+.cols{gap:66px}
+
+/* ── Tile tags and the "start here" crown ─────────────────────── */
+.tile{position:relative}
+.tile .tags{display:flex; flex-wrap:wrap; gap:5px 7px; margin:9px 0 0; max-width:none}
+.tile .tags span{
+  font-family:var(--sans); font-size:11px; letter-spacing:.055em;
+  text-transform:uppercase; color:var(--grey);
+  border:1px solid var(--rule); padding:2px 7px; white-space:nowrap;
+}
+a.tile:hover .tags span{border-color:var(--accent); color:var(--accent)}
+
+.tile .pick{
+  display:flex; align-items:center; gap:6px; margin:0 0 9px;
+  font-family:var(--sans); font-size:11.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent); max-width:none;
+}
+.tile .pick .crown{width:15px; height:15px; fill:var(--accent); flex:none}
+.tile.crowned .shot{outline:2px solid var(--accent); outline-offset:0}
+/* keep the crowned tile's image level with the others */
+.tile:not(.crowned) .shot{margin-top:30px}
+@media(max-width:820px){.tile:not(.crowned) .shot{margin-top:0}}
+
+/* ══════════════════════════════════════════════════════════════
+   MORE COBALT, LOWER VOICE
+   Smaller display type with more line space, and cobalt on the
+   headings and links. Delete this block to undo both.
+   ══════════════════════════════════════════════════════════════ */
+body{font-size:16px}
+
+h1{font-size:clamp(30px,4.2vw,48px); line-height:1.12}
+.head.plain h1{font-size:clamp(26px,3.2vw,36px); line-height:1.18}
+.statement{font-size:clamp(20px,2.4vw,24px); line-height:1.2}
+.proj-head .pt{font-size:clamp(22px,2.4vw,26px)}
+.proj-head .statement{font-size:clamp(24px,3.2vw,36px); line-height:1.18}
+.cols .copy h2, .body h2{font-size:17px}
+.tile h2{font-size:17px; line-height:1.2}
+.proj-next a{font-size:clamp(19px,2vw,24px)}
+.nav-name{font-size:17px}
+@media(max-width:720px){.nav-name{font-size:16px}}
+
+h1, .nav-name, .statement, .proj-head .statement, .proj-head .pt,
+.cols .copy h2, .body h2, .tile h2, .proj-next a, .kicker,
+.head.plain .kicker, .nav nav a{color:var(--accent)}
+.nav nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+.foot .ico svg{fill:var(--accent)}
+.foot a:hover, .proj-next a:hover, a.tile:hover h2{
+  text-decoration:underline; text-underline-offset:4px}
+.tile .tags span{color:var(--accent); border-color:rgba(0,71,171,.3)}
+.proj-head .statement{max-width:34ch}
+@media(max-width:460px){.nav nav{gap:13px} .nav nav a{font-size:11.5px; letter-spacing:.06em}}
+
+/* ── Talks and Writings ───────────────────────────────────────── */
+.head.plain:has(+ .wrap .posts){padding-bottom:12px}
+.body.posts{max-width:860px; padding-top:20px}
+.posts ul li, .posts ul li a{max-width:none}
+.posts ul a{text-underline-offset:4px; text-decoration-thickness:1px}
+.buttons{display:flex; flex-wrap:wrap; gap:12px; max-width:none; margin-top:30px}
+.button{font-family:var(--sans); font-size:13.5px; background:var(--accent);
+  color:#fff; text-decoration:none; padding:13px 22px; border:1px solid var(--accent)}
+.button:hover{background:#fff; color:var(--accent)}
+.talk-list{margin-top:52px; border-top:1px solid var(--rule); padding-top:48px}
+.talk{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:56px; align-items:start; margin-bottom:64px}
+.talk h2{font-family:var(--display); font-weight:400; text-transform:uppercase;
+  letter-spacing:.01em; font-size:22px; line-height:1.2; margin:0 0 18px}
+.talk p{margin:0 0 6px; max-width:52ch}
+.placeholder{aspect-ratio:4/3; background:var(--band); border:1px dashed var(--rule);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--sans); font-size:13px; color:var(--grey)}
+@media(max-width:720px){.talk{grid-template-columns:1fr; gap:18px; margin-bottom:46px}}
+
+/* ── About: testimonials ──────────────────────────────────────── */
+.testimonials{margin-top:56px; border-top:1px solid var(--rule); padding-top:40px}
+.testimonials h2{font-family:var(--serif); font-weight:400; font-size:19px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:0 0 30px}
+.quote{margin:0 0 38px; max-width:66ch}
+.quote blockquote{margin:0; padding-left:20px; border-left:2px solid var(--accent)}
+.quote blockquote p{margin:0 0 12px}
+.quote .prompt{font-style:italic; color:var(--grey); margin:0 0 10px}
+.quote figcaption{font-family:var(--sans); font-style:normal; font-size:13px;
+  max-width:none; padding-left:22px; margin-top:4px}
+
+.about-grid .focus{font-family:var(--sans); font-size:15px; font-weight:600; margin:0 0 14px}
+.quote summary{font-family:var(--sans); font-size:13px; cursor:pointer;
+  text-decoration:underline; text-underline-offset:4px; margin:0 0 12px; width:max-content}
+.quote details[open] summary{margin-bottom:14px}
+
+/* ── Testimonials carousel ────────────────────────────────────── */
+.track{display:flex; align-items:flex-start; gap:28px; overflow-x:auto;
+  scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:14px}
+.track .quote{flex:0 0 calc((100% - 28px) / 2); margin:0; scroll-snap-align:start}
+.arrows{display:flex; justify-content:flex-end; gap:10px; margin-top:14px}
+.arrows button{width:40px; height:40px; font-size:22px; line-height:1; cursor:pointer;
+  background:#fff; color:var(--accent); border:1px solid var(--accent)}
+.arrows button:hover{background:var(--accent); color:#fff}
+@media(max-width:720px){.track .quote{flex-basis:88%}}
+@media print{.track{display:block} .arrows{display:none}}
+
+/* ── Talk photo carousel ──────────────────────────────────────── */
+.slides{min-width:0}
+.slides-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+  scrollbar-width:none; background:var(--band); aspect-ratio:4/3}
+.slides-track img{flex:0 0 100%; width:100%; height:100%; object-fit:contain;
+  scroll-snap-align:start}
+.slides-nav{display:flex; justify-content:flex-end; gap:10px; margin-top:10px}
+.slides-nav button{width:40px; height:40px; font-size:22px; line-height:1; cursor:pointer;
+  background:#fff; color:var(--accent); border:1px solid var(--accent)}
+.slides-nav button:hover{background:var(--accent); color:#fff}
+
+.talk .video{width:100%; aspect-ratio:16/9; border:0; background:var(--band)}
+.slides.wide .slides-track{aspect-ratio:16/9}
+
+/* ── Smaller talks ────────────────────────────────────────────── */
+.more-talks{border-top:1px solid var(--rule); padding-top:40px; margin-bottom:56px}
+.more-talks > h2{font-family:var(--serif); font-weight:400; font-size:19px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:0 0 30px}
+.cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; align-items:start}
+.card > img, .card > .video{display:block; width:100%; aspect-ratio:16/9; border:0;
+  object-fit:cover; background:var(--band)}
+.card h3{font-family:var(--display); font-weight:400; text-transform:uppercase;
+  font-size:16px; line-height:1.25; margin:14px 0 8px}
+.card p{margin:0 0 6px; font-size:14.5px}
+.card .slides-nav{position:relative; margin-top:-40px; padding:0 8px 8px}
+.card .slides-nav button{width:32px; height:32px; font-size:18px}
+@media(max-width:720px){.cards{grid-template-columns:1fr; gap:40px}}
+
+/* ── At work photo strip ──────────────────────────────────────── */
+.atwork{margin-top:48px; margin-bottom:56px}
+.atwork-head{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px}
+.atwork-head h2{font-family:var(--serif); font-weight:400; font-size:19px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:0}
+.atwork .slides-nav{margin:0}
+.filmstrip{display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:12px}
+.filmstrip figure{flex:0 0 var(--w); margin:0; scroll-snap-align:start}
+.filmstrip img{display:block; width:100%; height:340px; object-fit:cover; background:var(--band)}
+.filmstrip figcaption{margin-top:10px; font-style:italic; font-size:14px; line-height:1.45}
+@media(max-width:720px){.filmstrip figure{flex-basis:min(var(--w),82vw)}
+  .filmstrip img{height:auto; max-height:340px}}
+
+/* ── Work intro ───────────────────────────────────────────────── */
+.head .intro{max-width:68ch; margin:20px 0 0; font-family:var(--serif); font-size:18px; line-height:1.6}
+.atwork-intro{max-width:68ch; margin:0 0 24px; font-family:var(--serif); font-size:18px; line-height:1.6}
+
+/* ── Tags on project pages ────────────────────────────────────── */
+.proj-head:has(.tags) .statement{margin-bottom:0}
+.proj-head .tags{display:flex; flex-wrap:wrap; gap:5px 7px; margin:22px 0 40px; max-width:none}
+.proj-head .tags span{font-family:var(--sans); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  padding:4px 8px; border:1px solid rgba(0,71,171,.3); color:var(--accent)}
+
+/* ── Work tiles: black and white, colour on hover ─────────────── */
+.tile .shot img{filter:grayscale(1); transition:filter .25s}
+.tile:hover .shot img, .tile:focus-visible .shot img, .tile.crowned .shot img{filter:none}
+@media(hover:none){.tile .shot img{filter:none}}
