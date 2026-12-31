@@ -438,3 +438,17 @@ h1, .nav-name, .statement, .proj-head .statement, .proj-head .pt,
 .tile .shot img{filter:grayscale(1); transition:filter .25s}
 .tile:hover .shot img, .tile:focus-visible .shot img, .tile.crowned .shot img{filter:none}
 @media(hover:none){.tile .shot img{filter:none}}
+
+/* Phones: headline before the photo, bigger tap targets */
+@media(max-width:860px){
+  .about-grid{display:flex; flex-direction:column; gap:0}
+  .about-text{display:contents}
+  .about-grid h1{order:-3}
+  .about-grid .focus{order:-2}
+  .about-grid .about-portrait{order:-1; margin:6px 0 22px}
+}
+@media(max-width:720px){
+  .nav nav a{padding-top:10px; margin-top:-10px}
+  .foot a{display:inline-block; padding:5px 0}
+  .foot .ico{display:inline-flex; padding:5px}
+}
